@@ -1,173 +1,40 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0756b8">
-  <meta name="description" content="Yama Cruz Business Hub - Discover products, advertise and grow your business.">
-  <title>Yama Cruz Business Hub</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Yama Cruz Business Hub home">
-      <span class="brand-logo">YC</span>
-      <span class="brand-name">YAMA CRUZ <small>BUSINESS HUB</small></span>
-    </a>
-    <nav class="main-nav">
-      <a href="#home" data-page-link>Home</a>
-      <a href="#products" data-page-link>Products</a>
-      <a href="#sell" data-page-link>Sell & Advertise</a>
-      <a href="#about" data-page-link>About</a>
-    </nav>
-  </header>
+<section class="promo-section">
+  <div class="promo-heading">
+    <p class="eyebrow">DISCOVER GREAT DEALS</p>
+    <h2>Something Special Is Waiting for You!</h2>
+    <p>Explore exciting offers from businesses on Yama Cruz Business Hub.</p>
+  </div>
 
-  <main>
-    <section id="home" class="page active-page">
-      <div class="hero">
-        <div class="hero-content">
-          <p class="eyebrow">WELCOME TO YAMA CRUZ</p>
-          <h1>Your Business. Your Market. Your Opportunity.</h1>
-          <p>Discover products, connect with sellers and advertise your business in one place.</p>
-          <div class="hero-actions">
-            <a class="button button-white" href="#products">Explore Products</a>
-            <a class="button button-outline" href="#sell">Start Selling</a>
-          </div>
-        </div>
-        <div class="hero-mark" aria-hidden="true">YC</div>
-      </div>
+  <div class="promo-grid">
+    <article class="promo-card promo-one">
+      <span class="promo-tag">HOT DEALS</span>
+      <h2>Fashion Deals</h2>
+      <p>Discover amazing styles, shoes and accessories.</p>
+      <a href="#products">SHOP NOW →</a>
+    </article>
 
-      <section class="section">
-        <div class="section-heading">
-          <p class="eyebrow">DISCOVER AND SHOP</p>
-          <h2>Welcome to our marketplace</h2>
-          <p>Find something you need or introduce your products to new customers.</p>
-        </div>
-        <div class="ad-grid">
-          <article class="ad-card ad-fashion">
-            <span class="ad-icon">✦</span>
-            <h3>Fashion & Style</h3>
-            <p>Discover clothing, shoes and accessories.</p>
-            <a href="#products">Explore products →</a>
-          </article>
-          <article class="ad-card ad-tech">
-            <span class="ad-icon">⚡</span>
-            <h3>Electronics</h3>
-            <p>Find phones, gadgets and technology.</p>
-            <a href="#products">Explore products →</a>
-          </article>
-          <article class="ad-card ad-home">
-            <span class="ad-icon">⌂</span>
-            <h3>Home & Living</h3>
-            <p>Discover useful products for your home.</p>
-            <a href="#products">Explore products →</a>
-          </article>
-        </div>
-      </section>
+    <article class="promo-card promo-two">
+      <span class="promo-tag">TRENDING</span>
+      <h2>Technology Hub</h2>
+      <p>Explore phones, electronics and exciting gadgets.</p>
+      <a href="#products">EXPLORE NOW →</a>
+    </article>
 
-      <section class="callout">
-        <div>
-          <p class="eyebrow">GROW WITH US</p>
-          <h2>Have products to sell?</h2>
-          <p>Register or sign in to advertise your products on Yama Cruz Business Hub.</p>
-        </div>
-        <a class="button button-white" href="#sell">Advertise your products</a>
-      </section>
-    </section>
+    <article class="promo-card promo-three">
+      <span class="promo-tag">NEW FINDS</span>
+      <h2>Home & Lifestyle</h2>
+      <p>Find useful products to make life better.</p>
+      <a href="#products">DISCOVER MORE →</a>
+    </article>
+  </div>
 
-    <section id="products" class="page" hidden>
-      <div class="page-banner">
-        <p class="eyebrow">SHOP AND DISCOVER</p>
-        <h1>Product Catalogue</h1>
-        <p>Explore products advertised by our sellers.</p>
-      </div>
-      <section class="section">
-        <div id="catalogue-message" class="notice">Loading products...</div>
-        <div id="catalogue-list" class="product-grid"></div>
-      </section>
-    </section>
-
-    <section id="sell" class="page" hidden>
-      <div class="page-banner">
-        <p class="eyebrow">YOUR BUSINESS STARTS HERE</p>
-        <h1>Sell & Advertise</h1>
-        <p>Create an account or sign in to advertise your products.</p>
-      </div>
-
-      <section id="auth-section" class="form-panel">
-        <h2 id="auth-title">Seller sign in</h2>
-        <p class="muted">Use your email address and password.</p>
-        <form id="auth-form">
-          <label for="email">Email address</label>
-          <input id="email" type="email" placeholder="Enter your email" required>
-          <label for="password">Password</label>
-          <input id="password" type="password" minlength="6" placeholder="At least 6 characters" required>
-          <button id="auth-button" class="button button-primary" type="submit">Sign in</button>
-        </form>
-        <p id="auth-message" class="form-message" aria-live="polite"></p>
-        <p class="switch-text">
-          <span id="switch-label">Do not have an account?</span>
-          <button id="toggle-auth" class="text-button" type="button">Create account</button>
-        </p>
-      </section>
-
-      <section id="business-section" class="seller-panel" hidden>
-        <div class="seller-heading">
-          <div>
-            <p class="eyebrow">SELLER DASHBOARD</p>
-            <h2>Welcome, seller!</h2>
-            <p id="user-email" class="muted"></p>
-          </div>
-          <button id="logout-button" class="button button-light" type="button">Sign out</button>
-        </div>
-
-        <div class="form-panel inner-panel">
-          <h3>Advertise a product</h3>
-          <p class="muted">Enter the product details below. Your advert will appear in the public catalogue.</p>
-          <form id="product-form">
-            <label for="product-name">Product name</label>
-            <input id="product-name" type="text" maxlength="80" placeholder="e.g. Men's shoes" required>
-            <label for="product-price">Price in UGX</label>
-            <input id="product-price" type="number" min="1" step="1" placeholder="e.g. 50000" required>
-            <label for="product-description">Product description</label>
-            <textarea id="product-description" rows="4" maxlength="500" placeholder="Describe your product..." required></textarea>
-            <button class="button button-primary" type="submit">Publish product advert</button>
-          </form>
-          <p id="product-message" class="form-message" aria-live="polite"></p>
-        </div>
-
-        <div class="seller-products">
-          <h3>Your advertised products</h3>
-          <div id="product-list" class="product-grid"></div>
-        </div>
-      </section>
-    </section>
-
-    <section id="about" class="page" hidden>
-      <div class="page-banner">
-        <p class="eyebrow">ABOUT OUR BUSINESS</p>
-        <h1>About Yama Cruz Business Hub</h1>
-        <p>A place for businesses, sellers and customers to connect.</p>
-      </div>
-      <section class="section about-content">
-        <h2>Our purpose</h2>
-        <p>Yama Cruz Business Hub is an online marketplace designed to help sellers showcase their products and help customers discover what they need.</p>
-        <h2>Our vision</h2>
-        <p>To make it easier for businesses to reach customers and grow through online advertising.</p>
-        <h2>Contact</h2>
-        <p>For enquiries and support, contact the Business Hub administrator.</p>
-        <p class="muted">Contact details can be added here when you are ready.</p>
-      </section>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="footer-brand">YAMA CRUZ BUSINESS HUB</div>
-    <p>Connecting businesses. Discovering opportunities.</p>
-    <p>© <span id="year"></span> Yama Cruz Business Hub. All rights reserved.</p>
-  </footer>
-
-  <script type="module" src="app.js"></script>
-</body>
-</html>
+  <div class="seller-ad">
+    <div>
+      <p class="eyebrow">ATTENTION BUSINESS OWNERS</p>
+      <h2>Let Thousands Discover Your Business!</h2>
+      <p>Advertise your products and connect with potential customers.</p>
+    </div>
+    <a class="button button-white" href="#sell">ADVERTISE HERE</a>
+  </div>
+</section>
