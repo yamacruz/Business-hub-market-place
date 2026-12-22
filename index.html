@@ -1,1 +1,156 @@
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#063b80">
+  <meta name="description" content="Yama Cruz Business Hub - Shop, sell and grow.">
+
+  <title>Yama Cruz Business Hub</title>
+
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#home">
+    <span class="logo-mark">YC</span>
+    <span>YAMA CRUZ<br><small>BUSINESS HUB</small></span>
+  </a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#products">Products</a>
+    <a href="#sell">Sell & Advertise</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="page hero">
+    <div class="hero-content">
+      <p class="eyebrow">WELCOME TO YAMA CRUZ</p>
+      <h1>Your Marketplace.<br>Your Business. Your Opportunity.</h1>
+      <p>Discover amazing products and connect with businesses in one place.</p>
+      <a class="button" href="#products">Explore Products</a>
+      <a class="button secondary" href="#sell">Start Selling</a>
+    </div>
+    <div class="hero-art">
+      <div class="art-circle"></div>
+      <div class="shopping-bag">🛍️</div>
+      <div class="art-label">SHOP • SELL • GROW</div>
+    </div>
+  </section>
+
+  <section class="promo-section">
+    <div class="promo-heading">
+      <p class="eyebrow">DISCOVER GREAT DEALS</p>
+      <h2>Find Something You Love!</h2>
+      <p>Explore exciting shopping categories.</p>
+    </div>
+    <div class="promo-grid">
+      <article class="promo-card promo-one">
+        <span>🔥 HOT DEALS</span>
+        <div class="promo-picture">👗 👟 👜</div>
+        <h2>Fashion & Style</h2>
+        <a href="#products">SHOP NOW →</a>
+      </article>
+      <article class="promo-card promo-two">
+        <span>⭐ TRENDING</span>
+        <div class="promo-picture">📱 💻 🎧</div>
+        <h2>Phones & Technology</h2>
+        <a href="#products">EXPLORE →</a>
+      </article>
+      <article class="promo-card promo-three">
+        <span>✨ NEW FINDS</span>
+        <div class="promo-picture">🏠 🛋️ 💡</div>
+        <h2>Home & Lifestyle</h2>
+        <a href="#products">DISCOVER →</a>
+      </article>
+    </div>
+    <div class="seller-ad">
+      <div>
+        <p class="eyebrow">FOR BUSINESS OWNERS</p>
+        <h2>Showcase Your Products to More Customers!</h2>
+        <p>Join our marketplace and advertise your business.</p>
+      </div>
+      <a class="button light-button" href="#sell">ADVERTISE HERE</a>
+    </div>
+  </section>
+
+  <section id="products" class="page section">
+    <p class="eyebrow">SHOP THE MARKETPLACE</p>
+    <h1>Our Products</h1>
+    <p>Discover products published by sellers.</p>
+    <div id="catalogue-message">Loading products...</div>
+    <div id="catalogue-list" class="product-grid"></div>
+  </section>
+
+  <section id="sell" class="page section">
+    <p class="eyebrow">GROW YOUR BUSINESS</p>
+    <h1>Sell & Advertise</h1>
+    <p>Create an account or sign in to publish your products.</p>
+
+    <div class="seller-panel">
+      <h2>Seller Account</h2>
+      <label for="seller-email">Email address</label>
+      <input id="seller-email" type="email" placeholder="Enter your email">
+      <label for="seller-password">Password</label>
+      <input id="seller-password" type="password" placeholder="Enter your password">
+      <div class="form-buttons">
+        <button id="register-button">Create Account</button>
+        <button id="login-button">Sign In</button>
+        <button id="logout-button" class="secondary-button">Sign Out</button>
+      </div>
+      <p id="auth-message"></p>
+    </div>
+
+    <div class="seller-panel">
+      <h2>Publish a Product</h2>
+      <label for="product-name">Product name</label>
+      <input id="product-name" type="text" placeholder="Product name">
+      <label for="product-price">Price (UGX)</label>
+      <input id="product-price" type="number" placeholder="Product price">
+      <label for="product-description">Description</label>
+      <textarea id="product-description" placeholder="Describe your product"></textarea>
+      <button id="publish-button">Publish Product</button>
+      <p id="publish-message"></p>
+    </div>
+    <h2>My Products</h2>
+    <div id="my-products"></div>
+  </section>
+
+  <section id="about" class="page section">
+    <p class="eyebrow">ABOUT OUR MARKETPLACE</p>
+    <h1>About Yama Cruz Business Hub</h1>
+    <p>Yama Cruz Business Hub brings buyers and sellers together. Discover products, promote your business and connect with customers.</p>
+    <div class="about-features">
+      <div>🛍️ <h3>Shop</h3><p>Discover products.</p></div>
+      <div>🏪 <h3>Sell</h3><p>Showcase your business.</p></div>
+      <div>🌍 <h3>Connect</h3><p>Reach more customers.</p></div>
+    </div>
+    <h2>Contact</h2>
+    <p>Contact the Yama Cruz Business Hub team for enquiries and support.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Yama Cruz Business Hub. All rights reserved.</p>
+  <p>Shop • Sell • Grow</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+
+</body>
+</html>
