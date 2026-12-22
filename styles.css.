@@ -1,0 +1,42 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3f6f4;
+  color: #182622;
+}
+
+header {
+  background: #173b35;
+  color: white;
+  padding: 25px;
+  text-align: center;
+}
+
+main {
+  max-width: 700px;
+  margin: 25px auto;
+  padding: 15px;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+}
+
+input {
+  display: block;
+  width: 95%;
+  padding: 12px;
+  margin: 10px 0;
+}
+
+button {
+  background: #176b52;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+}
