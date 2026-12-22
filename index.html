@@ -1,40 +1,84 @@
 
-<section class="promo-section">
-  <div class="promo-heading">
-    <p class="eyebrow">DISCOVER GREAT DEALS</p>
-    <h2>Something Special Is Waiting for You!</h2>
-    <p>Explore exciting offers from businesses on Yama Cruz Business Hub.</p>
-  </div>
+/* YAMA CRUZ BUSINESS HUB ADVERTISING DESIGN */
 
-  <div class="promo-grid">
-    <article class="promo-card promo-one">
-      <span class="promo-tag">HOT DEALS</span>
-      <h2>Fashion Deals</h2>
-      <p>Discover amazing styles, shoes and accessories.</p>
-      <a href="#products">SHOP NOW →</a>
-    </article>
+.promo-section {
+  width: 90%;
+  margin: 45px auto;
+}
 
-    <article class="promo-card promo-two">
-      <span class="promo-tag">TRENDING</span>
-      <h2>Technology Hub</h2>
-      <p>Explore phones, electronics and exciting gadgets.</p>
-      <a href="#products">EXPLORE NOW →</a>
-    </article>
+.promo-heading {
+  text-align: center;
+  margin-bottom: 25px;
+}
 
-    <article class="promo-card promo-three">
-      <span class="promo-tag">NEW FINDS</span>
-      <h2>Home & Lifestyle</h2>
-      <p>Find useful products to make life better.</p>
-      <a href="#products">DISCOVER MORE →</a>
-    </article>
-  </div>
+.promo-heading h2 {
+  font-size: 30px;
+  color: #063b80;
+}
 
-  <div class="seller-ad">
-    <div>
-      <p class="eyebrow">ATTENTION BUSINESS OWNERS</p>
-      <h2>Let Thousands Discover Your Business!</h2>
-      <p>Advertise your products and connect with potential customers.</p>
-    </div>
-    <a class="button button-white" href="#sell">ADVERTISE HERE</a>
-  </div>
-</section>
+.promo-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.promo-card {
+  min-height: 230px;
+  padding: 25px;
+  border-radius: 20px;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 25px #063b8030;
+}
+
+.promo-one {
+  background: linear-gradient(135deg, #0756b8, #39a0ff);
+}
+
+.promo-two {
+  background: linear-gradient(135deg, #092e65, #0878ed);
+}
+
+.promo-three {
+  background: linear-gradient(135deg, #164e91, #38a6c9);
+}
+
+.promo-tag {
+  background: #ffffff30;
+  padding: 6px 12px;
+  border-radius: 20px;
+  width: fit-content;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.promo-card a {
+  color: white;
+  font-weight: 900;
+  margin-top: 12px;
+}
+
+.seller-ad {
+  margin-top: 30px;
+  padding: 30px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #052e63, #0878ed);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+@media(max-width:720px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-heading h2 {
+    font-size: 24px;
+  }
+}
