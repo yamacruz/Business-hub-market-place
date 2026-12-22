@@ -3,55 +3,189 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Business Hub</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0756b8">
+  <meta name="description" content="Welcome to Yama Cruz Business Hub. Discover products and grow your business.">
+  <title>Yama Cruz Business Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-  <header>
-    <h1>Business Hub</h1>
-    <p>Your business, organized.</p>
+
+  <header class="site-header">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Yama Cruz logo">
+          <circle cx="50" cy="50" r="47" fill="#ffffff"/>
+          <path d="M20 27 L39 27 L50 43 L61 27 L80 27 L59 57 L59 77 L41 77 L41 57 Z"
+                fill="#0756b8"/>
+          <path d="M29 82 H71" stroke="#0756b8" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h1>YAMA CRUZ</h1>
+        <p>BUSINESS HUB</p>
+      </div>
+    </div>
+
+    <p class="header-tagline">Your business. Your opportunity.</p>
   </header>
 
   <main>
-    <section id="auth-section">
-      <h2>Welcome</h2>
+
+    <section class="welcome-banner">
+      <div class="welcome-content">
+        <span class="welcome-label">WELCOME TO OUR BUSINESS COMMUNITY</span>
+        <h2>Welcome to Yama Cruz Business Hub!</h2>
+        <p>
+          Discover amazing products, advertise your business,
+          connect with customers and grow together.
+        </p>
+        <a href="#auth-section" class="welcome-button">
+          Get Started
+        </a>
+      </div>
+    </section>
+
+    <section class="advertisements">
+      <div class="section-heading">
+        <span>SHOP AND DISCOVER</span>
+        <h2>Featured Product Advertisements</h2>
+        <p>Discover products and exciting business opportunities.</p>
+      </div>
+
+      <div class="ad-grid">
+
+        <article class="ad-card">
+          <div class="ad-image fashion">
+            <span>FASHION</span>
+          </div>
+          <div class="ad-content">
+            <h3>Fashion and Clothing</h3>
+            <p>Discover stylish clothing and accessories.</p>
+            <span class="ad-tag">Discover more</span>
+          </div>
+        </article>
+
+        <article class="ad-card">
+          <div class="ad-image electronics">
+            <span>ELECTRONICS</span>
+          </div>
+          <div class="ad-content">
+            <h3>Electronics and Gadgets</h3>
+            <p>Explore gadgets and everyday technology.</p>
+            <span class="ad-tag">Discover more</span>
+          </div>
+        </article>
+
+        <article class="ad-card">
+          <div class="ad-image home">
+            <span>HOME AND LIVING</span>
+          </div>
+          <div class="ad-content">
+            <h3>Home Products</h3>
+            <p>Find useful products for your home.</p>
+            <span class="ad-tag">Discover more</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="benefits">
+      <h2>Why Join Yama Cruz Business Hub?</h2>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <span>🛍️</span>
+          <h3>Discover Products</h3>
+          <p>Explore products and business offers.</p>
+        </div>
+        <div class="benefit">
+          <span>📢</span>
+          <h3>Advertise</h3>
+          <p>Showcase your products to customers.</p>
+        </div>
+        <div class="benefit">
+          <span>📈</span>
+          <h3>Grow Your Business</h3>
+          <p>Build connections and new opportunities.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="auth-section" class="auth-panel">
+      <h2 id="auth-title">Create your account</h2>
+      <p>Join Yama Cruz Business Hub today.</p>
+
       <form id="auth-form">
-        <input id="email" type="email"
-          placeholder="Email address" required>
-        <input id="password" type="password"
-          placeholder="Password" minlength="6" required>
-        <button type="submit" id="auth-button">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          placeholder="Enter your email"
+          required
+        >
+
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          placeholder="Enter your password"
+          minlength="6"
+          required
+        >
+
+        <button id="auth-button" type="submit">
           Register
         </button>
+
+        <p id="auth-message" role="alert"></p>
       </form>
-      <button type="button" id="toggle-auth">
+
+      <button id="toggle-auth" class="secondary" type="button">
         Already have an account? Sign in
       </button>
-      <p id="auth-message"></p>
     </section>
 
-    <section id="business-section" hidden>
-      <h2>My Business</h2>
-      <p id="user-email"></p>
-      <button id="logout-button">Log out</button>
+    <section id="business-section" class="business-panel" hidden>
+      <h2>Welcome to your Business Dashboard</h2>
+      <p>Signed in as: <strong id="user-email"></strong></p>
 
-      <h2>Add a product</h2>
+      <button id="logout-button" type="button">
+        Sign out
+      </button>
+
+      <h3>Add a product</h3>
       <form id="product-form">
-        <input id="product-name"
-          placeholder="Product name" required>
+        <label for="product-name">Product name</label>
+        <input id="product-name" type="text"
+               placeholder="Enter product name" required>
+
+        <label for="product-price">Price in UGX</label>
         <input id="product-price" type="number"
-          min="0" placeholder="Price in UGX" required>
-        <input id="product-description"
-          placeholder="Description">
-        <button type="submit">Add product</button>
+               min="0" step="1" placeholder="Enter price" required>
+
+        <label for="product-description">Description</label>
+        <textarea id="product-description"
+                  placeholder="Describe your product"></textarea>
+
+        <button type="submit">Save Product</button>
+        <p id="product-message" role="status"></p>
       </form>
 
-      <h2>My products</h2>
+      <h3>Your Products</h3>
       <div id="product-list"></div>
     </section>
+
   </main>
 
+  <footer class="site-footer">
+    <h2>YAMA CRUZ BUSINESS HUB</h2>
+    <p>Your business. Your opportunity. Your future.</p>
+    <p>© 2026 Yama Cruz Business Hub. All rights reserved.</p>
+  </footer>
+
   <script type="module" src="app.js"></script>
+
 </body>
 </html>
