@@ -151,6 +151,14 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
-
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(() => console.log("App ready"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
 </body>
 </html>
