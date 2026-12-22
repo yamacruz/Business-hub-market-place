@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b35">
+  <title>Business Hub</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><p class="eyebrow">YOUR BUSINESS, ORGANIZED</p><h1>Business Hub</h1></div>
+    <span class="status" id="connection-status">Demo mode</span>
+  </header>
+  <main>
+    <section class="welcome">
+      <h2>Welcome to your hub</h2>
+      <p>Keep track of products and simple business activity in one place.</p>
+    </section>
+    <section class="panel">
+      <h2>Add a product</h2>
+      <form id="product-form">
+        <label>Product name<input id="product-name" required maxlength="80" placeholder="e.g. Rice"></label>
+        <label>Price (UGX)<input id="product-price" type="number" min="0" step="1" required placeholder="e.g. 5000"></label>
+        <label>Short description<input id="product-description" maxlength="160" placeholder="Optional details"></label>
+        <button type="submit">Add product</button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><h2>Products</h2><span id="product-count">0 items</span></div>
+      <div id="product-list" class="product-list"><p class="empty">No products yet. Add your first product above.</p></div>
+    </section>
+  </main>
+  <footer>Business Hub · Starter version</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
