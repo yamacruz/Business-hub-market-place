@@ -1,24 +1,24 @@
 
 {
-  "id": "/Business-hub-market-place/",
+  "id": "/",
   "name": "Yama Cruz Business Hub",
   "short_name": "Yama Cruz",
-  "description": "Shop, sell and grow with Yama Cruz Business Hub.",
-  "start_url": "/Business-hub-market-place/",
-  "scope": "/Business-hub-market-place/",
+  "description": "Your trusted online business marketplace.",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#063b80",
-  "theme_color": "#063b80",
+  "background_color": "#ffffff",
+  "theme_color": "#0756b8",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "/icons/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "/icons/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
