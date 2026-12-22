@@ -1,37 +1,57 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173b35">
   <title>Business Hub</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="topbar">
-    <div><p class="eyebrow">YOUR BUSINESS, ORGANIZED</p><h1>Business Hub</h1></div>
-    <span class="status" id="connection-status">Demo mode</span>
+  <header>
+    <h1>Business Hub</h1>
+    <p>Your business, organized.</p>
   </header>
+
   <main>
-    <section class="welcome">
-      <h2>Welcome to your hub</h2>
-      <p>Keep track of products and simple business activity in one place.</p>
+    <section id="auth-section">
+      <h2>Welcome</h2>
+      <form id="auth-form">
+        <input id="email" type="email"
+          placeholder="Email address" required>
+        <input id="password" type="password"
+          placeholder="Password" minlength="6" required>
+        <button type="submit" id="auth-button">
+          Register
+        </button>
+      </form>
+      <button type="button" id="toggle-auth">
+        Already have an account? Sign in
+      </button>
+      <p id="auth-message"></p>
     </section>
-    <section class="panel">
+
+    <section id="business-section" hidden>
+      <h2>My Business</h2>
+      <p id="user-email"></p>
+      <button id="logout-button">Log out</button>
+
       <h2>Add a product</h2>
       <form id="product-form">
-        <label>Product name<input id="product-name" required maxlength="80" placeholder="e.g. Rice"></label>
-        <label>Price (UGX)<input id="product-price" type="number" min="0" step="1" required placeholder="e.g. 5000"></label>
-        <label>Short description<input id="product-description" maxlength="160" placeholder="Optional details"></label>
+        <input id="product-name"
+          placeholder="Product name" required>
+        <input id="product-price" type="number"
+          min="0" placeholder="Price in UGX" required>
+        <input id="product-description"
+          placeholder="Description">
         <button type="submit">Add product</button>
       </form>
-    </section>
-    <section class="panel">
-      <div class="section-heading"><h2>Products</h2><span id="product-count">0 items</span></div>
-      <div id="product-list" class="product-list"><p class="empty">No products yet. Add your first product above.</p></div>
+
+      <h2>My products</h2>
+      <div id="product-list"></div>
     </section>
   </main>
-  <footer>Business Hub · Starter version</footer>
+
   <script type="module" src="app.js"></script>
 </body>
 </html>
