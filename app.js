@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
   getAuth,
   createUserWithEmailAndPassword,
@@ -7,6 +8,7 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
 import {
   getFirestore,
   collection,
@@ -15,130 +17,97 @@ import {
   query,
   where
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
 import { firebaseConfig } from "./firebase-config.js";
 
+// CONNECT TO FIREBASE
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
-const $ = (id) => document.getElementById(id);
+// PAGE ELEMENTS
+const emailInput = document.getElementById("seller-email");
+const passwordInput = document.getElementById("seller-password");
 
-$("year").textContent = new Date().getFullYear();
+const authMessage = document.getElementById("auth-message");
+const publishMessage = document.getElementById("publish-message");
+const catalogueList = document.getElementById("catalogue-list");
+const catalogueMessage = document.getElementById("catalogue-message");
+const myProducts = document.getElementById("my-products");
 
-function showPage(pageName) {
-  const validPages = ["home", "products", "sell", "about"];
-  const page = validPages.includes(pageName) ? pageName : "home";
-
-  document.querySelectorAll(".page").forEach((section) => {
-    const active = section.id === page;
-    section.hidden = !active;
-    section.classList.toggle("active-page", active);
-  });
-
-  document.querySelectorAll("[data-page-link]").forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${page}`);
-  });
-
-  if (page === "products") loadCatalogue();
+// SHOW MESSAGES
+function showMessage(element, message) {
+  if (element) element.textContent = message;
 }
 
-window.addEventListener("hashchange", () => {
-  showPage(location.hash.replace("#", ""));
-});
+// REGISTER SELLER
+document.getElementById("register-button").addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
 
-showPage(location.hash.replace("#", "") || "home");
+  if (!email || !password) {
+    showMessage(authMessage, "Enter your email and password.");
+    return;
+  }
 
-// Seller registration and sign in
-let createAccountMode = false;
-
-$("toggle-auth").addEventListener("click", () => {
-  createAccountMode = !createAccountMode;
-  $("auth-title").textContent = createAccountMode ? "Create seller account" : "Seller sign in";
-  $("auth-button").textContent = createAccountMode ? "Create account" : "Sign in";
-  $("switch-label").textContent = createAccountMode
-    ? "Already have an account?"
-    : "Do not have an account?";
-  $("toggle-auth").textContent = createAccountMode ? "Sign in" : "Create account";
-  $("auth-message").textContent = "";
-});
-
-$("auth-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-
-  const email = $("email").value.trim();
-  const password = $("password").value;
-  const button = $("auth-button");
-
-  button.disabled = true;
-  $("auth-message").textContent = "Please wait...";
+  if (password.length < 6) {
+    showMessage(authMessage, "Password must have at least 6 characters.");
+    return;
+  }
 
   try {
-    if (createAccountMode) {
-      await createUserWithEmailAndPassword(auth, email, password);
-      $("auth-message").textContent = "Account created successfully.";
-    } else {
-      await signInWithEmailAndPassword(auth, email, password);
-      $("auth-message").textContent = "Signed in successfully.";
-    }
+    await createUserWithEmailAndPassword(auth, email, password);
+    showMessage(authMessage, "Account created successfully!");
   } catch (error) {
-    $("auth-message").textContent = friendlyError(error);
-  } finally {
-    button.disabled = false;
+    showMessage(authMessage, error.message);
   }
 });
 
-$("logout-button").addEventListener("click", async () => {
+// SELLER LOGIN
+document.getElementById("login-button").addEventListener("click", async () => {
+  const email = emailInput.value.trim();
+  const password = passwordInput.value;
+
+  if (!email || !password) {
+    showMessage(authMessage, "Enter your email and password.");
+    return;
+  }
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    showMessage(authMessage, "Welcome! You are signed in.");
+  } catch (error) {
+    showMessage(authMessage, error.message);
+  }
+});
+
+// SELLER LOGOUT
+document.getElementById("logout-button").addEventListener("click", async () => {
   try {
     await signOut(auth);
-    location.hash = "home";
+    showMessage(authMessage, "You have signed out.");
   } catch (error) {
-    alert(friendlyError(error));
+    showMessage(authMessage, error.message);
   }
 });
 
-onAuthStateChanged(auth, (user) => {
-  $("auth-section").hidden = !!user;
-  $("business-section").hidden = !user;
-
-  if (user) {
-    $("user-email").textContent = user.email || "";
-    loadSellerProducts(user);
-  }
-});
-
-function friendlyError(error) {
-  const messages = {
-    "auth/email-already-in-use": "This email already has an account. Please sign in.",
-    "auth/invalid-email": "Please enter a valid email address.",
-    "auth/weak-password": "Your password must have at least 6 characters.",
-    "auth/invalid-credential": "Email or password is incorrect. Please try again.",
-    "auth/network-request-failed": "Network error. Check your internet connection."
-  };
-  return messages[error.code] || error.message || "Something went wrong. Please try again.";
-}
-
-// Publish a product
-$("product-form").addEventListener("submit", async (event) => {
-  event.preventDefault();
-
+// PUBLISH PRODUCT
+document.getElementById("publish-button").addEventListener("click", async () => {
   const user = auth.currentUser;
+
   if (!user) {
-    $("product-message").textContent = "Please sign in first.";
+    showMessage(publishMessage, "Please sign in before publishing.");
     return;
   }
 
-  const name = $("product-name").value.trim();
-  const price = Number($("product-price").value);
-  const description = $("product-description").value.trim();
-  const button = $("product-form").querySelector("button[type='submit']");
+  const name = document.getElementById("product-name").value.trim();
+  const price = Number(document.getElementById("product-price").value);
+  const description = document.getElementById("product-description").value.trim();
 
   if (!name || !description || !Number.isFinite(price) || price <= 0) {
-    $("product-message").textContent = "Please enter valid product details and price.";
+    showMessage(publishMessage, "Enter a product name, valid price and description.");
     return;
   }
-
-  button.disabled = true;
-  $("product-message").textContent = "Publishing your product...";
 
   try {
     await addDoc(collection(db, "products"), {
@@ -146,110 +115,121 @@ $("product-form").addEventListener("submit", async (event) => {
       price,
       description,
       userId: user.uid,
-      sellerEmail: user.email || "",
+      sellerEmail: user.email,
       published: true,
       createdAt: Date.now()
     });
 
-    $("product-form").reset();
-    $("product-message").textContent = "Your product has been published!";
-    await loadCatalogue();
-    await loadSellerProducts(user);
+    showMessage(publishMessage, "Your product has been published!");
+
+    document.getElementById("product-name").value = "";
+    document.getElementById("product-price").value = "";
+    document.getElementById("product-description").value = "";
+
+    await loadProducts();
+    await loadMyProducts();
   } catch (error) {
-    $("product-message").textContent =
-      "Could not publish product. Check your Firestore rules and internet connection. " +
-      error.message;
-  } finally {
-    button.disabled = false;
+    showMessage(publishMessage, "Could not publish: " + error.message);
   }
 });
 
-function makeProductCard(product) {
-  const card = document.createElement("article");
-  card.className = "product-card";
+// LOAD PUBLIC PRODUCTS FOR ALL VISITORS
+async function loadProducts() {
+  if (!catalogueList || !catalogueMessage) return;
 
-  const title = document.createElement("h3");
-  title.textContent = product.name || "Product";
-
-  const price = document.createElement("p");
-  price.className = "product-price";
-  price.textContent = `UGX ${Number(product.price || 0).toLocaleString("en-UG")}`;
-
-  const description = document.createElement("p");
-  description.className = "product-description";
-  description.textContent = product.description || "";
-
-  card.append(title, price, description);
-  return card;
-}
-
-// Public product catalogue
-async function loadCatalogue() {
-  const list = $("catalogue-list");
-  const message = $("catalogue-message");
-
-  if (!list || !message) return;
-
-  list.replaceChildren();
-  message.textContent = "Loading products...";
+  catalogueList.replaceChildren();
+  showMessage(catalogueMessage, "Loading products...");
 
   try {
     const productsQuery = query(
       collection(db, "products"),
       where("published", "==", true)
     );
+
     const snapshot = await getDocs(productsQuery);
 
     if (snapshot.empty) {
-      message.textContent = "No products have been advertised yet. Check again soon!";
+      showMessage(catalogueMessage, "No products have been published yet. Check again soon!");
       return;
     }
 
-    const products = snapshot.docs.map((doc) => doc.data());
+    const products = snapshot.docs.map(document => document.data());
     products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-    products.forEach((product) => list.append(makeProductCard(product)));
-    message.textContent = `${products.length} product(s) available.`;
+    showMessage(catalogueMessage, "");
+
+    products.forEach(product => {
+      const card = document.createElement("article");
+      card.className = "product-card";
+
+      const title = document.createElement("h3");
+      title.textContent = product.name || "Product";
+
+      const price = document.createElement("p");
+      price.textContent = "UGX " + Number(product.price || 0).toLocaleString();
+
+      const description = document.createElement("p");
+      description.textContent = product.description || "";
+
+      const seller = document.createElement("small");
+      seller.textContent = "Seller: " + (product.sellerEmail || "Business Hub seller");
+
+      card.append(title, price, description, seller);
+      catalogueList.appendChild(card);
+    });
   } catch (error) {
-    message.textContent =
-      "We could not load products. Please check your Firestore security rules.";
-    console.error("Catalogue error:", error);
+    showMessage(catalogueMessage, "Unable to load products: " + error.message);
   }
 }
 
-// Products belonging to the signed-in seller
-async function loadSellerProducts(user) {
-  const list = $("product-list");
-  if (!list || !user) return;
+// LOAD THE SIGNED-IN SELLER'S PRODUCTS
+async function loadMyProducts() {
+  if (!myProducts) return;
 
-  list.replaceChildren();
+  myProducts.replaceChildren();
+
+  const user = auth.currentUser;
+
+  if (!user) {
+    myProducts.textContent = "Sign in to see your products.";
+    return;
+  }
 
   try {
     const sellerQuery = query(
       collection(db, "products"),
       where("userId", "==", user.uid)
     );
+
     const snapshot = await getDocs(sellerQuery);
 
     if (snapshot.empty) {
-      const empty = document.createElement("p");
-      empty.className = "muted";
-      empty.textContent = "You have not advertised any products yet.";
-      list.append(empty);
+      myProducts.textContent = "You have not published any products yet.";
       return;
     }
 
-    const products = snapshot.docs.map((doc) => doc.data());
-    products.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-
-    products.forEach((product) => list.append(makeProductCard(product)));
+    snapshot.forEach(document => {
+      const product = document.data();
+      const item = document.createElement("p");
+      item.textContent = (product.name || "Product") + " — UGX " +
+        Number(product.price || 0).toLocaleString();
+      myProducts.appendChild(item);
+    });
   } catch (error) {
-    console.error("Seller products error:", error);
-    const notice = document.createElement("p");
-    notice.textContent = "Could not load your products. Please check your Firestore rules.";
-    list.append(notice);
+    myProducts.textContent = "Unable to load your products: " + error.message;
   }
 }
 
-// Load the catalogue when the page first opens
-loadCatalogue();
+// WATCH LOGIN STATUS
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    showMessage(authMessage, "Signed in as " + user.email);
+  } else {
+    myProducts.textContent = "Sign in to see your products.";
+  }
+
+  await loadMyProducts();
+});
+
+// LOAD PUBLIC PRODUCTS WHEN WEBSITE OPENS
+loadProducts();
